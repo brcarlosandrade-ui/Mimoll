@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mimoll — Papelaria, Brinquedos e Informática em Curitiba</title>
+  <meta name="description" content="Papelaria, brinquedos e informática no Bacacheri, Curitiba. Materiais escolares, presentes criativos e suprimentos de informática. Venha nos visitar!" />
+  <meta property="og:title" content="Mimoll — Papelaria, Brinquedos e Informática em Curitiba" />
+  <meta property="og:description" content="Tudo para a escola, para brincar e para o escritório. Loja física no Bacacheri, Curitiba." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Nunito:wght@400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── TOKENS ── */
+    :root {
+      --ease-out-expo:  cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+      --sun:        #FFD600;
+      --navy:       #0F1B4D;
+      --navy-deep:  #08102E;
+      --coral:      #FF4040;
+      --coral-h:    #E03030;
+      --blue-cat:   #2D5BE3;
+      --pink-cat:   #FF3B85;
+      --teal-cat:   #00B896;
+      --amber-cat:  #FF8C00;
+      --purple-cat: #9B59B6;
+      --txt:        #1A1235;
+      --muted:      #6B6784;
+      --cream:      #FFF8EE;
+      --white:      #FFFFFF;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--txt);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Nunito', sans-serif; }
+
+    /* ── HEADER ── */
+    #site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(15,27,77,0.07);
+      transition: box-shadow 0.25s, border-color 0.25s;
+    }
+    #site-header.scrolled {
+      box-shadow: 0 2px 28px rgba(15,27,77,0.10);
+      border-color: rgba(15,27,77,0.12);
+    }
+    .header-inner {
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .logo {
+      font-family: 'Dela Gothic One', sans-serif;
+      font-size: 1.55rem;
+      color: var(--navy);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+    .logo span { color: var(--coral); }
+    nav { display: flex; align-items: center; gap: 1.75rem; }
+    .nav-link {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s;
+      position: relative;
+    }
+    .nav-link:hover { color: var(--navy); }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0; right: 0;
+      height: 1.5px;
+      background: var(--navy);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.22s var(--ease-out-quart);
+    }
+    .nav-link:hover::after { transform: scaleX(1); }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 0.65rem 1.4rem;
+      border-radius: 100px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.18s, color 0.18s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn:hover  { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0) scale(0.95); transition-duration: 0.08s; }
+    .btn-coral { background: var(--coral); color: #fff; }
+    .btn-coral:hover { background: var(--coral-h); box-shadow: 0 8px 24px rgba(255,64,64,0.35); }
+    .btn-navy  { background: var(--navy); color: var(--sun); }
+    .btn-navy:hover  { background: #1a2d75; box-shadow: 0 8px 24px rgba(15,27,77,0.30); }
+    .btn-outline {
+      background: transparent;
+      color: var(--navy);
+      border: 2px solid var(--navy);
+    }
+    .btn-outline:hover { background: var(--navy); color: var(--sun); }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-decoration: none;
+      transition: gap 0.15s;
+    }
+    .btn-ghost:hover { gap: 0.65rem; }
+
+    /* ── HAMBURGER / MOBILE ── */
+    #hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 8px;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    #hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--navy);
+      border-radius: 2px;
+      transition: transform 0.25s, opacity 0.25s;
+    }
+    #mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: #fff;
+      border-top: 1px solid rgba(15,27,77,0.07);
+      padding: 1rem 2rem 1.5rem;
+    }
+    #mobile-menu.open { display: flex; }
+    #mobile-menu a {
+      font-weight: 500;
+      font-size: 1rem;
+      color: var(--txt);
+      padding: 0.8rem 0;
+      border-bottom: 1px solid rgba(15,27,77,0.05);
+      text-decoration: none;
+    }
+    #mobile-menu a:last-child { border-bottom: none; }
+
+    /* ── HERO ── */
+    #hero {
+      background: var(--sun);
+      padding-top: 64px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Floating orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .orb-1 { width: 180px; height: 180px; background: var(--pink-cat); top: 12%; left: -70px; opacity: 0.28; animation: orb-a 9s ease-in-out infinite; }
+    .orb-2 { width: 90px;  height: 90px;  background: var(--blue-cat); bottom: 18%; left: 6%; opacity: 0.22; animation: orb-b 12s ease-in-out infinite; }
+    .orb-3 { width: 140px; height: 140px; background: var(--teal-cat); bottom: 8%; right: -40px; opacity: 0.25; animation: orb-c 10s ease-in-out infinite; }
+    .orb-4 { width: 60px;  height: 60px;  background: var(--coral); top: 22%; right: 18%; opacity: 0.30; animation: orb-a 14s ease-in-out infinite reverse; }
+    .orb-5 { width: 220px; height: 220px; background: #fff; bottom: -90px; left: 38%; opacity: 0.18; animation: orb-b 16s ease-in-out infinite; }
+    .orb-6 { width: 50px;  height: 50px;  background: var(--purple-cat); top: 65%; right: 32%; opacity: 0.22; animation: orb-c 11s ease-in-out infinite reverse; }
+
+    @keyframes orb-a {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      50%      { transform: translateY(-32px) rotate(12deg); }
+    }
+    @keyframes orb-b {
+      0%,100% { transform: translateY(0) scale(1); }
+      50%      { transform: translateY(22px) scale(1.08); }
+    }
+    @keyframes orb-c {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      50%      { transform: translateY(-18px) rotate(-10deg); }
+    }
+
+    .hero-inner {
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5rem;
+      align-items: center;
+      position: relative;
+      width: 100%;
+    }
+
+    /* ── HERO ENTRANCE ── */
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(36px); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes heroFadeUpMuted {
+      from { opacity: 0; transform: translateY(36px); }
+      to   { opacity: 0.65; transform: none; }
+    }
+    @keyframes heroFadeUpFaint {
+      from { opacity: 0; transform: translateY(36px); }
+      to   { opacity: 0.6; transform: none; }
+    }
+    @keyframes heroVisual {
+      from { opacity: 0; transform: translateY(52px) scale(0.96); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    .hero-pill   { animation: heroFadeUp      0.55s var(--ease-out-expo) 0.05s both; }
+    .hero-sub    { animation: heroFadeUpMuted  0.55s var(--ease-out-expo) 0.54s both; }
+    .hero-ctas   { animation: heroFadeUp       0.50s var(--ease-out-expo) 0.65s both; }
+    .hero-meta   { animation: heroFadeUpFaint  0.45s var(--ease-out-expo) 0.76s both; }
+    .hero-visual { animation: heroVisual       0.90s var(--ease-out-expo) 0.22s both; }
+
+    /* Signature: three-word colored title */
+    .hero-title {
+      font-family: 'Dela Gothic One', sans-serif;
+      font-size: clamp(3rem, 6.5vw, 5.5rem);
+      line-height: 1.02;
+      letter-spacing: -0.015em;
+    }
+    .cat-paper { color: var(--blue-cat); display: block; animation: heroFadeUp 0.65s var(--ease-out-expo) 0.16s both; }
+    .cat-toys  { color: var(--pink-cat); display: block; animation: heroFadeUp 0.65s var(--ease-out-expo) 0.29s both; }
+    .cat-tech  { color: var(--teal-cat); display: block; animation: heroFadeUp 0.65s var(--ease-out-expo) 0.42s both; }
+
+    .hero-sub {
+      font-family: 'Nunito', sans-serif;
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      font-weight: 700;
+      color: var(--navy);
+      opacity: 0.65;
+      margin: 1rem 0 2rem;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--navy);
+      border-radius: 100px;
+      padding: 0.45rem 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .hero-pill .stars { color: #FBBF24; font-size: 0.75rem; letter-spacing: -1px; }
+    .hero-pill span { font-size: 0.75rem; color: rgba(255,255,255,0.65); font-family: 'Inter', sans-serif; }
+    .hero-pill strong { color: var(--sun); }
+
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2.25rem; }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-size: 0.82rem;
+      font-family: 'Inter', sans-serif;
+      color: var(--navy);
+      opacity: 0.6;
+      font-weight: 500;
+    }
+    .hero-meta span { display: flex; align-items: center; gap: 0.4rem; }
+
+    /* Photo with navy frame */
+    .hero-photo-wrap {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 5px solid var(--navy);
+      box-shadow: 14px 14px 0 var(--navy);
+      transform: rotate(1.5deg);
+      transition: transform 0.35s ease;
+    }
+    .hero-photo-wrap:hover { transform: rotate(0deg) scale(1.02); }
+    /* Carousel */
+    .hero-slides { position: relative; height: 440px; }
+    .hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.85s ease; }
+    .hero-slide.active { opacity: 1; }
+    .hero-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-dots {
+      position: absolute; bottom: 1rem; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 0.55rem; z-index: 5;
+    }
+    .hero-dot {
+      width: 9px; height: 9px; border-radius: 50%; padding: 0; border: 2px solid rgba(255,255,255,0.9);
+      background: transparent; cursor: pointer; transition: background 0.25s, transform 0.25s;
+    }
+    .hero-dot.active { background: #fff; transform: scale(1.25); }
+
+    /* ── STATS BAR ── */
+    #stats-bar {
+      background: var(--navy);
+      padding: 1.75rem 0;
+    }
+    .stats-inner {
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+      align-items: center;
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: 'Dela Gothic One', sans-serif;
+      font-size: 2rem;
+      color: var(--sun);
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .stat-lbl {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.5);
+      margin-top: 4px;
+    }
+    .stat-div {
+      width: 1px;
+      height: 40px;
+      background: rgba(255,255,255,0.12);
+      margin: 0 auto;
+    }
+
+    /* ── SECTION HELPERS ── */
+    .container { max-width: 1152px; margin: 0 auto; padding: 0 2rem; }
+    .section-pad { padding: 96px 0; }
+
+    .eyebrow {
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--coral);
+    }
+    .section-title {
+      font-family: 'Nunito', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    /* ── REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px) scale(0.97);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0) scale(1); }
+
+    /* ── SERVICE CARDS ── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+    .service-card {
+      background: var(--white);
+      border: 1.5px solid rgba(15,27,77,0.07);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .service-card:hover { transform: translateY(-6px); }
+    .sc-blue:hover   { box-shadow: 0 18px 44px rgba(45,91,227,0.16); }
+    .sc-pink:hover   { box-shadow: 0 18px 44px rgba(255,59,133,0.16); }
+    .sc-teal:hover   { box-shadow: 0 18px 44px rgba(0,184,150,0.16); }
+    .sc-amber:hover  { box-shadow: 0 18px 44px rgba(255,140,0,0.16); }
+    .sc-purple:hover { box-shadow: 0 18px 44px rgba(155,89,182,0.16); }
+    .sc-coral:hover  { box-shadow: 0 18px 44px rgba(255,64,64,0.16); }
+
+    .card-band {
+      height: 5px;
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition-property: transform;
+      transition-duration: 0.5s;
+      transition-timing-function: var(--ease-out-expo);
+      transition-delay: 0.22s;
+    }
+    .reveal.visible .card-band { transform: scaleX(1); }
+    .card-body { padding: 1.6rem 1.75rem 1.75rem; }
+    .card-icon {
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      margin-bottom: 1rem;
+      opacity: 0;
+      transform: scale(0.62) rotate(-8deg);
+      transition: opacity 0.45s var(--ease-out-quart) 0.38s,
+                  transform 0.50s var(--ease-out-expo) 0.38s;
+    }
+    .reveal.visible .card-icon {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+    .card-title {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--txt);
+      margin-bottom: 0.4rem;
+    }
+    .card-desc {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 1.1rem;
+    }
+
+    /* ── SOBRE ── */
+    #sobre { background: var(--cream); }
+    .sobre-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .big-stat {
+      font-family: 'Dela Gothic One', sans-serif;
+      font-size: clamp(4.5rem, 10vw, 7.5rem);
+      color: var(--navy);
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+    .big-stat em { color: var(--coral); font-style: normal; }
+    .big-stat-label {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    .seal {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .seal-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .seal-text {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--txt);
+    }
+
+    /* ── Interior gallery ── */
+    .interior-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 160px);
+      gap: 8px;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .gallery-photo {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--cream);
+      outline: none;
+    }
+    .gallery-photo:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+    .gallery-photo img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.5s var(--ease-out-expo);
+    }
+    .gallery-photo:hover img { transform: scale(1.07); }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: rgba(15,27,77,0.42);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity 0.25s;
+      pointer-events: none;
+    }
+    .gallery-overlay svg { color: #fff; width: 2rem; height: 2rem; }
+    .gallery-photo:hover .gallery-overlay { opacity: 1; }
+
+    /* ── Lightbox ── */
+    #lightbox {
+      position: fixed; inset: 0; z-index: 500;
+      background: rgba(8,16,46,0.96);
+      display: none; align-items: center; justify-content: center;
+      padding: 1.5rem;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      animation: lbFadeIn 0.22s ease both;
+    }
+    #lightbox.open { display: flex; }
+    @keyframes lbFadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .lb-content { position: relative; display: flex; flex-direction: column; align-items: center; max-width: min(900px, 92vw); }
+    #lb-img {
+      display: block; max-width: 100%; max-height: 78vh;
+      object-fit: contain; border-radius: 14px;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.6);
+      transition: opacity 0.2s ease;
+    }
+    #lb-img.switching { opacity: 0; }
+    .lb-counter { font-family: 'Nunito', sans-serif; font-size: 0.8rem; color: rgba(255,255,255,0.45); margin-top: 0.75rem; }
+    .lb-close {
+      position: fixed; top: 1.25rem; right: 1.25rem;
+      background: rgba(255,255,255,0.12); border: 1.5px solid rgba(255,255,255,0.2);
+      border-radius: 50%; width: 3rem; height: 3rem; cursor: pointer;
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      transition: background 0.18s; font-size: 1.1rem;
+    }
+    .lb-close:hover { background: rgba(255,255,255,0.22); }
+    .lb-nav {
+      position: fixed; top: 50%; transform: translateY(-50%);
+      background: rgba(255,255,255,0.1); border: 1.5px solid rgba(255,255,255,0.2);
+      border-radius: 50%; width: 3.25rem; height: 3.25rem; cursor: pointer;
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      transition: background 0.18s, transform 0.18s;
+    }
+    .lb-nav:hover { background: rgba(255,255,255,0.2); transform: translateY(-50%) scale(1.07); }
+    #lb-prev { left: 1.25rem; }
+    #lb-next { right: 1.25rem; }
+    @media (max-width: 640px) {
+      #lb-prev { left: 0.5rem; }
+      #lb-next { right: 0.5rem; }
+    }
+
+    /* ── FAQ ── */
+    #faq { background: var(--white); }
+    .faq-item {
+      border-bottom: 1.5px solid rgba(15,27,77,0.07);
+    }
+    .faq-item:first-child { border-top: 1.5px solid rgba(15,27,77,0.07); }
+    details summary {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--txt);
+      padding: 1.25rem 0;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    details summary::-webkit-details-marker { display: none; }
+    .faq-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--sun);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--navy);
+      flex-shrink: 0;
+      transition: transform 0.2s;
+      font-family: 'Nunito', sans-serif;
+      line-height: 1;
+    }
+    details[open] .faq-btn { transform: rotate(45deg); }
+    .faq-body {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.75;
+      padding-right: 2.5rem;
+      overflow: hidden;
+      max-height: 0;
+      padding-bottom: 0;
+      transition: max-height 0.4s var(--ease-out-expo),
+                  padding-bottom 0.3s var(--ease-out-quart);
+    }
+    details[open] .faq-body {
+      max-height: 400px;
+      padding-bottom: 1.25rem;
+    }
+
+    /* ── CONTATO ── */
+    #contato { background: var(--navy); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+    .contact-card {
+      background: rgba(255,255,255,0.07);
+      border: 1.5px solid rgba(255,255,255,0.10);
+      border-radius: 20px;
+      padding: 1.75rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .contact-card:hover {
+      background: rgba(255,255,255,0.11);
+      border-color: rgba(255,214,0,0.28);
+    }
+    .contact-card h3 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      color: #fff;
+      font-size: 1rem;
+      margin: 0.6rem 0 0.5rem;
+    }
+    .contact-card p {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.75;
+    }
+    .contact-card a { color: inherit; }
+    .map-placeholder {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255,255,255,0.10);
+      height: 260px;
+      margin-top: 1.25rem;
+    }
+
+    /* ── SOCIAL ICONS ── */
+    .social-row { display: flex; gap: 0.6rem; align-items: center; }
+    .social-btn {
+      display: flex; align-items: center; justify-content: center;
+      width: 2.5rem; height: 2.5rem; border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      border: 1.5px solid rgba(255,255,255,0.14);
+      color: rgba(255,255,255,0.55);
+      text-decoration: none; flex-shrink: 0;
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.22s var(--ease-out-quart);
+    }
+    .social-btn:hover { background: var(--sun); color: var(--navy); border-color: var(--sun); transform: translateY(-3px); }
+    .social-btn svg { width: 1rem; height: 1rem; display: block; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--navy-deep); }
+    .footer-inner {
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 4rem 2rem 2rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 2.5rem;
+      margin-bottom: 3rem;
+    }
+    .footer-logo {
+      font-family: 'Dela Gothic One', sans-serif;
+      font-size: 1.5rem;
+      color: var(--sun);
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+    .footer-tagline {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.35);
+      line-height: 1.65;
+    }
+    .footer-heading {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      color: #fff;
+      font-size: 0.875rem;
+      margin-bottom: 0.875rem;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .footer-links a {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .footer-links a:hover { color: var(--sun); }
+    .footer-links li { font-size: 0.875rem; color: rgba(255,255,255,0.4); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.22);
+    }
+
+    /* ── WHATSAPP FLOAT ── */
+    @keyframes wppEnter {
+      to { opacity: 1; }
+    }
+    .wpp-float {
+      position: fixed;
+      bottom: 1.75rem;
+      right: 1.75rem;
+      z-index: 200;
+      width: 3.75rem;
+      height: 3.75rem;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 22px rgba(37,211,102,0.45);
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      opacity: 0;
+      animation: wppEnter 0.45s var(--ease-out-expo) 1.6s forwards;
+    }
+    .wpp-float::before {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 2px solid rgba(37,211,102,0.32);
+      animation: wpp-pulse 2.6s ease-out infinite;
+    }
+    .wpp-float:hover { transform: scale(1.1); box-shadow: 0 8px 30px rgba(37,211,102,0.55); }
+    @keyframes wpp-pulse {
+      0%   { transform: scale(1); opacity: 1; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav, .btn-header { display: none; }
+      #hamburger { display: flex; }
+      .hero-inner { grid-template-columns: 1fr; padding: 4rem 1.5rem 3rem; gap: 2.5rem; }
+      .hero-slides { height: 300px; }
+      .interior-gallery { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, 140px); }
+      .stats-inner { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+      .stat-div { display: none; }
+      .cards-grid { grid-template-columns: 1fr 1fr; }
+      .sobre-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) {
+      .section-pad { padding: 64px 0; }
+      .container { padding: 0 1.25rem; }
+      .header-inner { padding: 0 1.25rem; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .hero-ctas { flex-direction: column; }
+      .hero-ctas .btn { width: 100%; justify-content: center; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
+      }
+      .reveal  { opacity: 1 !important; transform: none !important; }
+      .card-band { transform: scaleX(1) !important; }
+      .card-icon { opacity: 1 !important; transform: none !important; }
+      .wpp-float { opacity: 1 !important; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Mimoll Brinquedos Papelaria e Informática",
+    "address": { "@type": "PostalAddress", "streetAddress": "R. México, 37 - loja 3", "addressLocality": "Curitiba", "addressRegion": "PR", "postalCode": "82510-060", "addressCountry": "BR" },
+    "telephone": "+55-41-3079-3475",
+    "openingHours": ["Mo-Fr 09:00-18:30", "Sa 09:00-16:00"],
+    "geo": { "@type": "GeoCoordinates", "latitude": -25.3843, "longitude": -49.2428 }
+  }
+  </script>
+</head>
+
+<body>
+
+<!-- ══════════════ HEADER ══════════════ -->
+<header id="site-header" role="banner">
+  <div class="header-inner">
+    <a href="#hero" class="logo" aria-label="Mimoll — início">Mimoll<span>.</span></a>
+
+    <nav aria-label="Menu principal">
+      <a href="#servicos" class="nav-link">Produtos</a>
+      <a href="#sobre"    class="nav-link">Sobre</a>
+      <a href="#faq"               class="nav-link">Dúvidas</a>
+      <a href="lista-escolar.html" class="nav-link">Lista Escolar</a>
+      <a href="#contato"           class="nav-link">Contato</a>
+    </nav>
+
+    <a href="https://wa.me/554130793475?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Mimoll!" class="btn btn-coral btn-header" aria-label="WhatsApp">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.004 2C6.477 2 2 6.477 2 12.004c0 1.762.474 3.413 1.303 4.834L2.046 21.954l5.234-1.242A9.951 9.951 0 0012.004 22C17.53 22 22 17.523 22 12.004 22 6.477 17.53 2 12.004 2zm0 18.019a8.01 8.01 0 01-4.079-1.115l-.293-.174-3.038.72.751-2.96-.191-.302A8.017 8.017 0 013.981 12c0-4.42 3.597-8.019 8.023-8.019 4.425 0 8.019 3.597 8.019 8.019 0 4.425-3.594 8.019-8.019 8.019z"/></svg>
+      WhatsApp
+    </a>
+
+    <button id="hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span id="h1"></span><span id="h2"></span><span id="h3"></span>
+    </button>
+  </div>
+
+  <div id="mobile-menu" role="navigation" aria-label="Menu mobile">
+    <a href="#servicos">Produtos</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#faq">Dúvidas</a>
+    <a href="lista-escolar.html" style="font-weight:700; color:var(--navy);">Lista Escolar</a>
+    <a href="#contato">Contato</a>
+    <a href="https://wa.me/554130793475?text=Ol%C3%A1!" style="margin-top:0.75rem; display:flex; align-items:center; justify-content:center; gap:0.5rem; background:var(--coral); color:#fff; font-family:'Nunito',sans-serif; font-weight:800; font-size:0.95rem; padding:0.7rem 1.4rem; border-radius:100px; text-decoration:none;">WhatsApp</a>
+  </div>
+</header>
+
+
+<!-- ══════════════ HERO ══════════════ -->
+<section id="hero" aria-label="Início">
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+  <div class="orb orb-3" aria-hidden="true"></div>
+  <div class="orb orb-4" aria-hidden="true"></div>
+  <div class="orb orb-5" aria-hidden="true"></div>
+  <div class="orb orb-6" aria-hidden="true"></div>
+
+  <div class="hero-inner">
+
+    <!-- Texto -->
+    <div class="hero-text">
+      <div class="hero-pill">
+        <span class="stars" aria-label="5 estrelas">★★★★★</span>
+        <span>4,8 no Google · <strong>+4.800 avaliações</strong></span>
+      </div>
+
+      <h1 class="hero-title">
+        <span class="cat-paper">Papelaria.</span>
+        <span class="cat-toys">Brinquedos.</span>
+        <span class="cat-tech">Informática.</span>
+      </h1>
+      <p class="hero-sub">Tudo em um lugar só, no coração do Bacacheri.</p>
+
+      <div class="hero-ctas">
+        <a href="https://wa.me/554130793475?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20consultar%20um%20produto." class="btn btn-navy" aria-label="Consultar produto no WhatsApp">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.004 2C6.477 2 2 6.477 2 12.004c0 1.762.474 3.413 1.303 4.834L2.046 21.954l5.234-1.242A9.951 9.951 0 0012.004 22C17.53 22 22 17.523 22 12.004 22 6.477 17.53 2 12.004 2zm0 18.019a8.01 8.01 0 01-4.079-1.115l-.293-.174-3.038.72.751-2.96-.191-.302A8.017 8.017 0 013.981 12c0-4.42 3.597-8.019 8.023-8.019 4.425 0 8.019 3.597 8.019 8.019 0 4.425-3.594 8.019-8.019 8.019z"/></svg>
+          Consultar produto
+        </a>
+        <a href="#servicos" class="btn btn-outline">Ver o que temos →</a>
+      </div>
+
+      <div class="hero-meta">
+        <span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          R. México, 37 — Bacacheri, Curitiba
+        </span>
+        <span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Seg–Sex 9h–18h30 · Sáb 9h–16h
+        </span>
+      </div>
+    </div>
+
+    <!-- Fotos da fachada -->
+    <div class="hero-visual">
+      <div class="hero-photo-wrap">
+        <div class="hero-slides">
+          <div class="hero-slide active">
+            <img src="assets/fachada.jpg" alt="Fachada da Mimoll — R. México, 37, Bacacheri, Curitiba" loading="eager" />
+          </div>
+          <div class="hero-slide">
+            <img src="assets/fachada2.png" alt="Frente da loja Mimoll" loading="lazy" />
+          </div>
+          <div class="hero-slide">
+            <img src="assets/fachada3.png" alt="Vista frontal da Mimoll" loading="lazy" />
+          </div>
+        </div>
+        <div class="hero-dots" aria-label="Navegação de fotos da fachada">
+          <button class="hero-dot active" aria-label="Foto 1" data-idx="0"></button>
+          <button class="hero-dot" aria-label="Foto 2" data-idx="1"></button>
+          <button class="hero-dot" aria-label="Foto 3" data-idx="2"></button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════ STATS BAR ══════════════ -->
+<div id="stats-bar" class="reveal" role="region" aria-label="Destaques">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-num" data-count="4800" data-suffix="+">4.800+</div>
+      <div class="stat-lbl">avaliações no Google</div>
+    </div>
+    <div class="stat-div"></div>
+    <div class="stat-item">
+      <div class="stat-num">4,8</div>
+      <div class="stat-lbl">estrelas de nota</div>
+    </div>
+    <div class="stat-div"></div>
+    <div class="stat-item">
+      <div class="stat-num">3</div>
+      <div class="stat-lbl">departamentos</div>
+    </div>
+    <div class="stat-div"></div>
+    <div class="stat-item">
+      <div class="stat-num" style="font-size:1.35rem; letter-spacing:-0.01em;">Bacacheri</div>
+      <div class="stat-lbl">Curitiba — PR</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════ SERVIÇOS ══════════════ -->
+<section id="servicos" class="section-pad" style="background: var(--white);">
+  <div class="container">
+
+    <div style="text-align:center; margin-bottom:3rem;" class="reveal">
+      <p class="eyebrow">O que você encontra aqui</p>
+      <h2 class="section-title" style="margin-top:0.5rem;">Uma loja, tudo resolvido</h2>
+      <p style="font-family:'Inter',sans-serif; color:var(--muted); margin-top:0.75rem; max-width:480px; margin-left:auto; margin-right:auto; font-size:0.95rem; line-height:1.7;">De caderno e caneta até cartucho de tinta e brinquedo educativo — sem precisar ir em outro lugar.</p>
+    </div>
+
+    <div class="cards-grid">
+
+      <div class="service-card sc-blue reveal" style="--i: 0">
+        <div class="card-band" style="background:var(--blue-cat);"></div>
+        <div class="card-body">
+          <div class="card-icon" style="background:rgba(45,91,227,0.10);">📚</div>
+          <p class="card-title">Papelaria Completa</p>
+          <p class="card-desc">Cadernos, canetas, pastas, agenda, cola, tesoura — tudo para escola e escritório.</p>
+          <a href="https://wa.me/554130793475?text=Ol%C3%A1!%20Tenho%20interesse%20nos%20produtos%20de%20papelaria." class="btn-ghost" style="color:var(--blue-cat);">Verificar disponibilidade →</a>
+        </div>
+      </div>
+
+      <div class="service-card sc-pink reveal" style="--i: 1">
+        <div class="card-band" style="background:var(--pink-cat);"></div>
+        <div class="card-body">
+          <div class="card-icon" style="background:rgba(255,59,133,0.10);">🧸</div>
+          <p class="card-title">Brinquedos e Presentes</p>
+          <p class="card-desc">Pedagógicos, jogos, pelúcias e opções perfeitas para presentear em qualquer ocasião.</p>
+          <a href="https://wa.me/554130793475?text=Ol%C3%A1!%20Quero%20ver%20as%20op%C3%A7%C3%B5es%20de%20brinquedos." class="btn-ghost" style="color:var(--pink-cat);">Ver opções →</a>
+        </div>
+      </div>
+
+      <div class="service-card sc-teal reveal" style="--i: 2">
+        <div class="card-band" style="background:var(--teal-cat);"></div>
+        <div class="card-body">
+          <div class="card-icon" style="background:rgba(0,184,150,0.10);">🖨️</div>
+          <p class="card-title">Suprimentos de Informática</p>
+          <p class="card-desc">Cartuchos, toners, pen drives, mouses, teclados e cabos — para home e escritório.</p>
+          <a href="https://wa.me/554130793475?text=Ol%C3%A1!%20Preciso%20de%20suprimentos%20de%20inform%C3%A1tica." class="btn-ghost" style="color:var(--teal-cat);">Consultar estoque →</a>
+        </div>
+      </div>
+
+      <div class="service-card sc-amber reveal" style="--i: 3">
+        <div class="card-band" style="background:var(--amber-cat);"></div>
+        <div class="card-body">
+          <div class="card-icon" style="background:rgba(255,140,0,0.10);">🎒</div>
+          <p class="card-title">Material Escolar</p>
+          <p class="card-desc">Lista escolar completa, mochila, estojo e muito mais para o ano letivo.</p>
+          <a href="https://wa.me/554130793475?text=Ol%C3%A1!%20Preciso%20de%20material%20escolar." class="btn-ghost" style="color:var(--amber-cat);">Montar lista →</a>
+        </div>
+      </div>
+
+      <div class="service-card sc-purple reveal" style="--i: 4">
+        <div class="card-band" style="background:var(--purple-cat);"></div>
+        <div class="card-body">
+          <div class="card-icon" style="background:rgba(155,89,182,0.10);">🖼️</div>
+          <p class="card-title">Arte e Decoração</p>
+          <p class="card-desc">Tintas, pincéis, papel para artesanato, molduras e itens criativos para casa e escola.</p>
+          <a href="https://wa.me/554130793475?text=Ol%C3%A1!%20Tenho%20interesse%20em%20produtos%20de%20arte." class="btn-ghost" style="color:var(--purple-cat);">Ver produtos →</a>
+        </div>
+      </div>
+
+      <div class="service-card sc-coral reveal" style="--i: 5">
+        <div class="card-band" style="background:var(--coral);"></div>
+        <div class="card-body">
+          <div class="card-icon" style="background:rgba(255,64,64,0.10);">🎁</div>
+          <p class="card-title">Embalagens e Festas</p>
+          <p class="card-desc">Papel presente, fitilho, sacolas e balões para tornar qualquer presente especial.</p>
+          <a href="https://wa.me/554130793475?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20embalagens." class="btn-ghost" style="color:var(--coral);">Montar presente →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════ SOBRE ══════════════ -->
+<section id="sobre" class="section-pad">
+  <div class="container">
+    <div class="sobre-grid">
+
+      <div class="reveal">
+        <p class="eyebrow">Quem somos</p>
+        <h2 class="section-title" style="margin-top:0.5rem; margin-bottom:1.75rem;">Por que o Bacacheri confia na Mimoll</h2>
+
+        <div style="border-left: 4px solid var(--sun); padding-left: 1.5rem; margin-bottom: 2.25rem;">
+          <div class="big-stat">4.800<em>+</em></div>
+          <div class="big-stat-label">avaliações no Google com nota 4,8</div>
+        </div>
+
+        <p style="font-family:'Inter',sans-serif; color:var(--muted); line-height:1.8; margin-bottom:1rem; font-size:0.95rem;">
+          A Mimoll nasceu com um propósito simples: ser o lugar onde você resolve tudo sem complicação. Papelaria pra escola, brinquedo de presente, cartucho da impressora — sem precisar correr pra vários lugares.
+        </p>
+        <p style="font-family:'Inter',sans-serif; color:var(--muted); line-height:1.8; margin-bottom:2.25rem; font-size:0.95rem;">
+          Nossa reputação foi construída dia a dia, pelo atendimento presencial e pela variedade que faz diferença nas famílias e escritórios do bairro.
+        </p>
+
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="seal">
+            <div class="seal-icon" style="background:rgba(255,214,0,0.22);">⭐</div>
+            <span class="seal-text">4,8 no Google</span>
+          </div>
+          <div class="seal">
+            <div class="seal-icon" style="background:rgba(45,91,227,0.12);">🏘️</div>
+            <span class="seal-text">Referência no Bacacheri</span>
+          </div>
+          <div class="seal">
+            <div class="seal-icon" style="background:rgba(0,184,150,0.12);">🤝</div>
+            <span class="seal-text">Atendimento próximo e humano</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="interior-gallery reveal" style="transition-delay:0.15s;" aria-label="Fotos do interior da Mimoll">
+
+        <div class="gallery-photo" role="button" tabindex="0" data-idx="0" aria-label="Foto do interior 1 — clique para ampliar">
+          <img src="assets/interior da loja1.jpg" alt="Interior da Mimoll — produtos organizados" loading="lazy" />
+          <span class="gallery-overlay" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          </span>
+        </div>
+
+        <div class="gallery-photo" role="button" tabindex="0" data-idx="1" aria-label="Foto do interior 2 — clique para ampliar">
+          <img src="assets/interior da loja2.jpg" alt="Interior da Mimoll — seção de brinquedos" loading="lazy" />
+          <span class="gallery-overlay" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          </span>
+        </div>
+
+        <div class="gallery-photo" role="button" tabindex="0" data-idx="2" aria-label="Foto do interior 3 — clique para ampliar">
+          <img src="assets/interior da loja3.jpg" alt="Interior da Mimoll — prateleiras de papelaria" loading="lazy" />
+          <span class="gallery-overlay" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          </span>
+        </div>
+
+        <div class="gallery-photo" role="button" tabindex="0" data-idx="3" aria-label="Foto do interior 4 — clique para ampliar">
+          <img src="assets/interior da loja4.jpg" alt="Interior da Mimoll — seção de informática" loading="lazy" />
+          <span class="gallery-overlay" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          </span>
+        </div>
+
+        <div class="gallery-photo" role="button" tabindex="0" data-idx="4" aria-label="Foto do interior 5 — clique para ampliar">
+          <img src="assets/interior da loja5.jpg" alt="Interior da Mimoll — corredor de produtos" loading="lazy" />
+          <span class="gallery-overlay" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          </span>
+        </div>
+
+        <div class="gallery-photo" role="button" tabindex="0" data-idx="5" aria-label="Foto do interior 6 — clique para ampliar">
+          <img src="assets/interior da loja6.jpg" alt="Interior da Mimoll — ambiente da loja" loading="lazy" />
+          <span class="gallery-overlay" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          </span>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════ FAQ ══════════════ -->
+<section id="faq" class="section-pad">
+  <div class="container" style="max-width: 720px;">
+
+    <div class="reveal" style="text-align:center; margin-bottom:2.75rem;">
+      <p class="eyebrow">Dúvidas frequentes</p>
+      <h2 class="section-title" style="margin-top:0.5rem;">Perguntas que a gente mais recebe</h2>
+    </div>
+
+    <div>
+      <div class="faq-item reveal" style="--i: 0">
+        <details>
+          <summary>Vocês têm estacionamento próximo? <span class="faq-btn" aria-hidden="true">+</span></summary>
+          <p class="faq-body">Há vagas na rua e estacionamentos conveniados nas proximidades. A loja fica na R. México, 37 — fácil de encontrar e com boa circulação.</p>
+        </details>
+      </div>
+      <div class="faq-item reveal" style="--i: 1">
+        <details>
+          <summary>Vocês trabalham com lista escolar completa? <span class="faq-btn" aria-hidden="true">+</span></summary>
+          <p class="faq-body">Sim! Atendemos listas de diversas escolas da região. Se preferir, entre em contato pelo WhatsApp antes de vir — assim garantimos que todos os itens estejam disponíveis.</p>
+        </details>
+      </div>
+      <div class="faq-item reveal" style="--i: 2">
+        <details>
+          <summary>Tem entrega ou é só na loja? <span class="faq-btn" aria-hidden="true">+</span></summary>
+          <p class="faq-body">Atendemos presencialmente na loja. Entre em contato pelo WhatsApp para verificar as opções de entrega disponíveis.</p>
+        </details>
+      </div>
+      <div class="faq-item reveal" style="--i: 3">
+        <details>
+          <summary>Quais são as formas de pagamento aceitas? <span class="faq-btn" aria-hidden="true">+</span></summary>
+          <p class="faq-body">Aceitamos dinheiro, Pix, cartão de débito e crédito. [Confirmar parcelamento com o cliente]</p>
+        </details>
+      </div>
+      <div class="faq-item reveal" style="--i: 4">
+        <details>
+          <summary>Posso reservar um produto antes de ir? <span class="faq-btn" aria-hidden="true">+</span></summary>
+          <p class="faq-body">Com certeza! Mande uma mensagem no WhatsApp com o produto que você procura. A gente verifica o estoque e deixa separado para quando você chegar.</p>
+        </details>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════ CONTATO ══════════════ -->
+<section id="contato" class="section-pad">
+  <div class="container">
+
+    <div class="reveal" style="text-align:center; margin-bottom:3rem;">
+      <p class="eyebrow" style="color:var(--sun);">Fale com a gente</p>
+      <h2 class="section-title" style="margin-top:0.5rem; color:#fff;">Tem alguma dúvida?<br>A gente responde rápido.</h2>
+      <a href="https://wa.me/554130793475?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Mimoll!" class="btn btn-coral" style="margin-top:1.75rem; font-size:1.05rem; padding:0.85rem 2.25rem;" aria-label="Abrir WhatsApp da Mimoll">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.004 2C6.477 2 2 6.477 2 12.004c0 1.762.474 3.413 1.303 4.834L2.046 21.954l5.234-1.242A9.951 9.951 0 0012.004 22C17.53 22 22 17.523 22 12.004 22 6.477 17.53 2 12.004 2zm0 18.019a8.01 8.01 0 01-4.079-1.115l-.293-.174-3.038.72.751-2.96-.191-.302A8.017 8.017 0 013.981 12c0-4.42 3.597-8.019 8.023-8.019 4.425 0 8.019 3.597 8.019 8.019 0 4.425-3.594 8.019-8.019 8.019z"/></svg>
+        Abrir conversa no WhatsApp
+      </a>
+
+      <p style="font-size:0.75rem; color:rgba(255,255,255,0.3); margin-top:1.75rem; margin-bottom:0.6rem; font-family:'Inter',sans-serif; letter-spacing:0.06em; text-transform:uppercase;">Siga a gente</p>
+      <div class="social-row" style="justify-content:center;">
+        <a href="https://www.instagram.com/mimoll.brinquedos/" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Mimoll" style="width:3rem;height:3rem;">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:1.15rem;height:1.15rem;"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+        <a href="https://www.facebook.com/brinquedosmimoll" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="Facebook da Mimoll" style="width:3rem;height:3rem;">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:1.15rem;height:1.15rem;"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card reveal" style="--i: 0">
+        <div style="font-size:1.75rem;">📍</div>
+        <h3>Endereço</h3>
+        <p>R. México, 37 - loja 3<br>Bacacheri, Curitiba – PR<br>CEP 82510-060</p>
+      </div>
+      <div class="contact-card reveal" style="--i: 1">
+        <div style="font-size:1.75rem;">🕐</div>
+        <h3>Horário</h3>
+        <p>Seg – Sex: 9h às 18h30<br>Sábado: 9h às 16h<br>Domingo: Fechado</p>
+      </div>
+      <div class="contact-card reveal" style="--i: 2">
+        <div style="font-size:1.75rem;">📞</div>
+        <h3>Telefone</h3>
+        <p>
+          <a href="tel:+554130793475">(41) 3079-3475</a><br><br>
+          <a href="https://wa.me/554130793475" style="color:var(--sun); font-family:'Nunito',sans-serif; font-weight:700;">WhatsApp →</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="map-placeholder reveal" style="--i: 3">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3604.0557585090646!2d-49.241935899999994!3d-25.4029441!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94dce5d5109df9f3%3A0x3e70bf4ec7f5d6fc!2sMimoll%20Brinquedos%20Papelaria%20e%20Inform%C3%A1tica!5e0!3m2!1spt-BR!2sbr!4v1781483637833!5m2!1spt-BR!2sbr"
+        width="100%"
+        height="100%"
+        style="border:0; display:block;"
+        allowfullscreen
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Localização da Mimoll — R. México, 37, Bacacheri, Curitiba"
+      ></iframe>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <span class="footer-logo">Mimoll.</span>
+        <p class="footer-tagline">Papelaria, Brinquedos e Informática<br>no coração do Bacacheri, Curitiba.</p>
+        <div class="social-row" style="margin-top:1.25rem;">
+          <a href="https://www.instagram.com/mimoll.brinquedos/" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Mimoll">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/brinquedosmimoll" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="Facebook da Mimoll">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <p class="footer-heading">Navegação</p>
+        <ul class="footer-links">
+          <li><a href="#servicos">Produtos</a></li>
+          <li><a href="#sobre">Sobre a loja</a></li>
+          <li><a href="#faq">Dúvidas</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-heading">Contato</p>
+        <ul class="footer-links">
+          <li>(41) 3079-3475</li>
+          <li>R. México, 37 - loja 3</li>
+          <li>Bacacheri, Curitiba – PR</li>
+          <li><a href="https://wa.me/554130793475" style="color:var(--sun);">WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Mimoll. Todos os direitos reservados.</span>
+      <span>Desenvolvido por Edron Midia Digital.</span>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ══════════════ WHATSAPP FLUTUANTE ══════════════ -->
+<a href="https://wa.me/554130793475?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Mimoll!" class="wpp-float" aria-label="Falar no WhatsApp da Mimoll">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.004 2C6.477 2 2 6.477 2 12.004c0 1.762.474 3.413 1.303 4.834L2.046 21.954l5.234-1.242A9.951 9.951 0 0012.004 22C17.53 22 22 17.523 22 12.004 22 6.477 17.53 2 12.004 2zm0 18.019a8.01 8.01 0 01-4.079-1.115l-.293-.174-3.038.72.751-2.96-.191-.302A8.017 8.017 0 013.981 12c0-4.42 3.597-8.019 8.023-8.019 4.425 0 8.019 3.597 8.019 8.019 0 4.425-3.594 8.019-8.019 8.019z"/></svg>
+</a>
+
+
+<!-- ══════════════ SCRIPTS ══════════════ -->
+<!-- ══════════════ LIGHTBOX ══════════════ -->
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Visualizador de fotos do interior">
+  <button class="lb-nav" id="lb-prev" aria-label="Foto anterior">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <div class="lb-content">
+    <img id="lb-img" src="" alt="" />
+    <p class="lb-counter" id="lb-counter"></p>
+  </div>
+  <button class="lb-nav" id="lb-next" aria-label="Próxima foto">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+  <button class="lb-close" id="lb-close" aria-label="Fechar visualizador">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const header = document.getElementById('site-header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
+
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const h1 = document.getElementById('h1'), h2 = document.getElementById('h2'), h3 = document.getElementById('h3');
+  hamburger.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', open);
+    if (open) {
+      h1.style.transform = 'rotate(45deg) translateY(7px)';
+      h2.style.opacity = '0';
+      h3.style.transform = 'rotate(-45deg) translateY(-7px)';
+    } else {
+      h1.style.transform = h2.style.opacity = h3.style.transform = '';
+    }
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      h1.style.transform = h2.style.opacity = h3.style.transform = '';
+    });
+  });
+
+  const reveals = document.querySelectorAll('.reveal');
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    reveals.forEach(el => { el.classList.add('visible'); el.style.opacity = '1'; el.style.transform = 'none'; });
+    document.querySelectorAll('.card-band, .card-icon').forEach(el => { el.style.opacity = '1'; el.style.transform = 'none'; });
+    const wpp = document.querySelector('.wpp-float');
+    if (wpp) wpp.style.opacity = '1';
+  } else {
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const i = parseFloat(getComputedStyle(e.target).getPropertyValue('--i').trim()) || 0;
+          setTimeout(() => e.target.classList.add('visible'), i * 90);
+          revealObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
+    reveals.forEach(el => revealObs.observe(el));
+  }
+
+  function animateCount(el, target, suffix) {
+    let start = null;
+    const duration = 1800;
+    const step = (ts) => {
+      if (!start) start = ts;
+      const progress = Math.min((ts - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(ease * target).toLocaleString('pt-BR') + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  const statsObs = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      document.querySelectorAll('[data-count]').forEach(el => {
+        animateCount(el, parseInt(el.dataset.count), el.dataset.suffix || '');
+      });
+      statsObs.disconnect();
+    }
+  }, { threshold: 0.6 });
+  statsObs.observe(document.getElementById('stats-bar'));
+
+  // ── HERO CAROUSEL ──
+  const slides = document.querySelectorAll('.hero-slide');
+  const dots   = document.querySelectorAll('.hero-dot');
+  let currentSlide = 0;
+  let carouselTimer = null;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function goToSlide(idx) {
+    slides[currentSlide].classList.remove('active');
+    dots[currentSlide].classList.remove('active');
+    currentSlide = (idx + slides.length) % slides.length;
+    slides[currentSlide].classList.add('active');
+    dots[currentSlide].classList.add('active');
+  }
+
+  if (!reducedMotion && slides.length > 1) {
+    carouselTimer = setInterval(() => goToSlide(currentSlide + 1), 4500);
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        clearInterval(carouselTimer);
+        goToSlide(parseInt(dot.dataset.idx));
+        carouselTimer = setInterval(() => goToSlide(currentSlide + 1), 4500);
+      });
+    });
+    const heroWrap = document.querySelector('.hero-photo-wrap');
+    if (heroWrap) {
+      heroWrap.addEventListener('mouseenter', () => clearInterval(carouselTimer));
+      heroWrap.addEventListener('mouseleave', () => {
+        carouselTimer = setInterval(() => goToSlide(currentSlide + 1), 4500);
+      });
+    }
+  } else {
+    // Reduced motion: show all dots as non-interactive navigation
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => goToSlide(parseInt(dot.dataset.idx)));
+    });
+  }
+
+  // ── INTERIOR GALLERY LIGHTBOX ──
+  const galleryPhotos = document.querySelectorAll('.gallery-photo');
+  const lightbox  = document.getElementById('lightbox');
+  const lbImg     = document.getElementById('lb-img');
+  const lbCounter = document.getElementById('lb-counter');
+  const lbClose   = document.getElementById('lb-close');
+  const lbPrev    = document.getElementById('lb-prev');
+  const lbNext    = document.getElementById('lb-next');
+  let currentLb = 0;
+
+  const lbSrcs = Array.from(galleryPhotos).map(p => ({
+    src: p.querySelector('img').src,
+    alt: p.querySelector('img').alt
+  }));
+
+  function lbSetPhoto(idx) {
+    lbImg.classList.add('switching');
+    setTimeout(() => {
+      lbImg.src = lbSrcs[idx].src;
+      lbImg.alt = lbSrcs[idx].alt;
+      lbCounter.textContent = `${idx + 1} de ${lbSrcs.length}`;
+      lbImg.classList.remove('switching');
+    }, 180);
+    currentLb = idx;
+  }
+
+  function openLightbox(idx) {
+    currentLb = idx;
+    lbImg.src = lbSrcs[idx].src;
+    lbImg.alt = lbSrcs[idx].alt;
+    lbCounter.textContent = `${idx + 1} de ${lbSrcs.length}`;
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => lbClose.focus(), 50);
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+    galleryPhotos[currentLb]?.focus();
+  }
+
+  galleryPhotos.forEach((p, i) => {
+    p.addEventListener('click', () => openLightbox(i));
+    p.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(i); }
+    });
+  });
+
+  lbClose.addEventListener('click', closeLightbox);
+  lbPrev.addEventListener('click', () => lbSetPhoto((currentLb - 1 + lbSrcs.length) % lbSrcs.length));
+  lbNext.addEventListener('click', () => lbSetPhoto((currentLb + 1) % lbSrcs.length));
+
+  lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+
+  document.addEventListener('keydown', e => {
+    if (!lightbox.classList.contains('open')) return;
+    if (e.key === 'Escape')     closeLightbox();
+    if (e.key === 'ArrowLeft')  lbSetPhoto((currentLb - 1 + lbSrcs.length) % lbSrcs.length);
+    if (e.key === 'ArrowRight') lbSetPhoto((currentLb + 1) % lbSrcs.length);
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-06-14T00:00:00Z",
+  "title": "Design System: Mimoll",
+  "extensions": {
+    "colorMeta": {
+      "sun-yellow":      { "role": "primary",   "displayName": "Amarelo Sol",      "canonical": "#FFD600", "tonalRamp": ["#4D3F00","#806A00","#B39400","#CCAA00","#FFD600","#FFE14D","#FFE97A","#FFF4C2"] },
+      "coral":           { "role": "primary",   "displayName": "Coral Vivo",       "canonical": "#FF4040", "tonalRamp": ["#4D0000","#801414","#B32222","#CC3030","#FF4040","#FF7070","#FF9999","#FFCCCC"] },
+      "coral-deep":      { "role": "primary",   "displayName": "Coral Fundo",      "canonical": "#E03030", "tonalRamp": ["#4D0000","#800000","#B30000","#CC1818","#E03030","#E86060","#F09090","#F8C8C8"] },
+      "navy":            { "role": "secondary",  "displayName": "Azul Marinho",     "canonical": "#0F1B4D", "tonalRamp": ["#040919","#070F2E","#0B1540","#0F1B4D","#1E2E6A","#3D4E99","#8090CC","#C2CAEE"] },
+      "navy-deep":       { "role": "secondary",  "displayName": "Azul Noite",       "canonical": "#08102E", "tonalRamp": ["#02050F","#040A1E","#060E28","#08102E","#12203F","#2A3D7A","#6E7EBB","#B8C0E0"] },
+      "blue-stationery": { "role": "tertiary",   "displayName": "Azul Papelaria",   "canonical": "#2D5BE3", "tonalRamp": ["#0A1A55","#152D99","#2040CC","#2D5BE3","#5A7EEB","#8AA5F2","#B5C5F7","#DAE2FB"] },
+      "pink-toys":       { "role": "tertiary",   "displayName": "Rosa Brinquedos",  "canonical": "#FF3B85", "tonalRamp": ["#4D0027","#80003F","#B3005A","#CC1470","#FF3B85","#FF78AD","#FFAAC9","#FFD5E5"] },
+      "teal-tech":       { "role": "tertiary",   "displayName": "Verde Informática","canonical": "#00B896", "tonalRamp": ["#003730","#005C4E","#008070","#00B896","#00DDB9","#4DECD2","#99F2E7","#D9FBF7"] },
+      "amber-school":    { "role": "tertiary",   "displayName": "Âmbar Escolar",    "canonical": "#FF8C00", "tonalRamp": ["#4D2900","#804400","#B36000","#CC7300","#FF8C00","#FFB04D","#FFC97A","#FFE5C2"] },
+      "purple-art":      { "role": "tertiary",   "displayName": "Roxo Arte",        "canonical": "#9B59B6", "tonalRamp": ["#2E0D3C","#501A6A","#722898","#8A3AAF","#9B59B6","#B880CC","#D4A8E0","#ECD5F0"] },
+      "ink":             { "role": "neutral",    "displayName": "Tinta de Bairro",  "canonical": "#1A1235", "tonalRamp": ["#080810","#0E0C20","#141030","#1A1235","#2D2555","#5A508A","#9C97BF","#D5D3E8"] },
+      "muted":           { "role": "neutral",    "displayName": "Cinza Mapeado",    "canonical": "#6B6784", "tonalRamp": ["#1A192A","#2E2C47","#454263","#5A5777","#6B6784","#8B89A3","#B0AFC4","#D8D7E2"] },
+      "cream":           { "role": "neutral",    "displayName": "Creme",            "canonical": "#FFF8EE", "tonalRamp": ["#4D3C22","#806430","#B38D44","#CCB05C","#E6CC99","#F0DCBB","#F8ECDD","#FFF8EE"] },
+      "white":           { "role": "neutral",    "displayName": "Branco",           "canonical": "#FFFFFF", "tonalRamp": ["#333333","#666666","#999999","#BBBBBB","#DDDDDD","#EEEEEE","#F7F7F7","#FFFFFF"] }
+    },
+    "typographyMeta": {
+      "display":  { "displayName": "Display",  "purpose": "Hero h1 de três palavras — uma instância por página." },
+      "headline": { "displayName": "Headline", "purpose": "Títulos de seção — âncoras visuais entre blocos." },
+      "title":    { "displayName": "Title",    "purpose": "Títulos de cards e painéis." },
+      "body":     { "displayName": "Body",     "purpose": "Descrições de cards e corpo de texto. Limite 65-75ch." },
+      "label":    { "displayName": "Label",    "purpose": "Eyebrows de seção — usar com moderação." }
+    },
+    "shadows": [
+      { "name": "hero-frame",    "value": "14px 14px 0 #0F1B4D",              "purpose": "Frame do hero — offset duro, único no sistema." },
+      { "name": "card-hover",    "value": "0 18px 44px rgba(R,G,B,0.16)",     "purpose": "Hover dos cards — cor sempre combina com a categoria." },
+      { "name": "btn-coral",     "value": "0 8px 24px rgba(255,64,64,0.35)",  "purpose": "Hover do botão CTA coral." },
+      { "name": "btn-navy",      "value": "0 8px 24px rgba(15,27,77,0.30)",   "purpose": "Hover do botão marinho." },
+      { "name": "wpp-float",     "value": "0 4px 22px rgba(37,211,102,0.45)","purpose": "Float do WhatsApp — glow verde da plataforma." }
+    ],
+    "motion": [
+      { "name": "ease-spring",   "value": "cubic-bezier(0.16, 1, 0.3, 1)",   "purpose": "Reveal de cards — saída rápida, sem bounce." },
+      { "name": "ease-bounce-in","value": "cubic-bezier(0.34, 1.56, 0.64, 1)","purpose": "Ícones de card no reveal — pequeno overshoot intencional." },
+      { "name": "ease-default",  "value": "ease",                             "purpose": "Transições gerais de estado (hover, opacity)." },
+      { "name": "duration-fast", "value": "150ms",                            "purpose": "Mudanças de cor/opacidade." },
+      { "name": "duration-base", "value": "220ms",                            "purpose": "Transforms e estado de componentes." },
+      { "name": "duration-reveal","value": "600ms",                           "purpose": "Reveal de seções e cards." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão CTA Coral",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ação principal — WhatsApp, consultar produto. Pilula, alta visibilidade.",
+      "html": "<button class=\"ds-btn-coral\">Consultar produto</button>",
+      "css": ".ds-btn-coral { display:inline-flex; align-items:center; gap:0.5rem; font-family:'Nunito',sans-serif; font-weight:800; font-size:0.9rem; padding:0.65rem 1.4rem; border-radius:100px; background:#FF4040; color:#fff; border:none; cursor:pointer; transition:transform 0.15s ease, background 0.18s ease, box-shadow 0.15s ease; } .ds-btn-coral:hover { background:#E03030; transform:translateY(-2px); box-shadow:0 8px 24px rgba(255,64,64,0.35); }"
+    },
+    {
+      "name": "Botão CTA Marinho",
+      "kind": "button",
+      "refersTo": "button-navy",
+      "description": "CTA de WhatsApp no hero — marinho com texto amarelo-sol.",
+      "html": "<button class=\"ds-btn-navy\">Consultar produto</button>",
+      "css": ".ds-btn-navy { display:inline-flex; align-items:center; gap:0.5rem; font-family:'Nunito',sans-serif; font-weight:800; font-size:0.9rem; padding:0.65rem 1.4rem; border-radius:100px; background:#0F1B4D; color:#FFD600; border:none; cursor:pointer; transition:transform 0.15s ease, background 0.18s ease, box-shadow 0.15s ease; } .ds-btn-navy:hover { background:#1a2d75; transform:translateY(-2px); box-shadow:0 8px 24px rgba(15,27,77,0.30); }"
+    },
+    {
+      "name": "Botão Outline",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "CTA secundário — outline marinho, fill no hover.",
+      "html": "<button class=\"ds-btn-outline\">Ver o que temos →</button>",
+      "css": ".ds-btn-outline { display:inline-flex; align-items:center; gap:0.5rem; font-family:'Nunito',sans-serif; font-weight:800; font-size:0.9rem; padding:0.65rem 1.4rem; border-radius:100px; background:transparent; color:#0F1B4D; border:2px solid #0F1B4D; cursor:pointer; text-decoration:none; transition:background 0.18s ease, color 0.18s ease; } .ds-btn-outline:hover { background:#0F1B4D; color:#FFD600; }"
+    },
+    {
+      "name": "Card de Serviço",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Card de categoria — band colorida 5px no topo, hover com glow da categoria.",
+      "html": "<div class=\"ds-service-card\"><div class=\"ds-card-band\" style=\"background:#2D5BE3\"></div><div class=\"ds-card-body\"><div class=\"ds-card-icon\" style=\"background:rgba(45,91,227,0.10)\">📚</div><p class=\"ds-card-title\">Papelaria Completa</p><p class=\"ds-card-desc\">Cadernos, canetas, pastas e tudo para escola e escritório.</p><a class=\"ds-card-ghost\" style=\"color:#2D5BE3\">Verificar disponibilidade →</a></div></div>",
+      "css": ".ds-service-card { background:#fff; border:1.5px solid rgba(15,27,77,0.07); border-radius:20px; overflow:hidden; transition:transform 0.22s ease, box-shadow 0.22s ease; } .ds-service-card:hover { transform:translateY(-6px); box-shadow:0 18px 44px rgba(45,91,227,0.16); } .ds-card-band { height:5px; } .ds-card-body { padding:1.6rem 1.75rem 1.75rem; } .ds-card-icon { width:2.75rem; height:2.75rem; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.35rem; margin-bottom:1rem; } .ds-card-title { font-family:'Nunito',sans-serif; font-weight:800; font-size:1.05rem; color:#1A1235; margin-bottom:0.4rem; } .ds-card-desc { font-size:0.875rem; color:#6B6784; line-height:1.65; margin-bottom:1.1rem; } .ds-card-ghost { display:inline-flex; align-items:center; gap:0.35rem; font-family:'Nunito',sans-serif; font-weight:700; font-size:0.85rem; text-decoration:none; transition:gap 0.15s; } .ds-card-ghost:hover { gap:0.65rem; }"
+    },
+    {
+      "name": "Navegação",
+      "kind": "nav",
+      "description": "Header fixo 64px — logo Dela Gothic One, links Inter, CTA coral.",
+      "html": "<header class=\"ds-header\"><div class=\"ds-header-inner\"><a class=\"ds-logo\">Mimoll<span>.</span></a><nav class=\"ds-nav\"><a class=\"ds-nav-link\">Produtos</a><a class=\"ds-nav-link\">Sobre</a><a class=\"ds-nav-link\">Dúvidas</a><a class=\"ds-nav-link\">Contato</a></nav><button class=\"ds-btn-coral\" style=\"font-size:0.875rem;padding:0.5rem 1.2rem;\">WhatsApp</button></div></header>",
+      "css": ".ds-header { position:relative; background:rgba(255,255,255,0.97); backdrop-filter:blur(12px); border-bottom:1px solid rgba(15,27,77,0.07); } .ds-header-inner { max-width:1152px; margin:0 auto; padding:0 2rem; display:flex; align-items:center; justify-content:space-between; height:64px; } .ds-logo { font-family:'Dela Gothic One',sans-serif; font-size:1.55rem; color:#0F1B4D; text-decoration:none; } .ds-logo span { color:#FF4040; } .ds-nav { display:flex; gap:1.75rem; } .ds-nav-link { font-family:'Inter',sans-serif; font-size:0.875rem; font-weight:500; color:#6B6784; text-decoration:none; transition:color 0.15s; } .ds-nav-link:hover { color:#0F1B4D; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "O Canto Mágico do Bairro",
+    "overview": "A Mimoll é uma loja física no Bacacheri, Curitiba, com mais de 4.800 avaliações e nota 4,8 no Google. O sistema visual traduz essa reputação em código: calor real, personalidade genuína, cor usada com intenção.\n\nA paleta parte do amarelo-sol como território da marca — brilhante, reconhecível, feliz como uma caixa de lápis nova. O azul-marinho ancora confiança. O coral chama para a ação. Cinco cores de categoria diferenciam os departamentos sem fragmentar a identidade.\n\nEste sistema rejeita: bazar genérico sem harmonia, e-commerce frio e corporativo, e estética dark/tech de startups.",
+    "keyCharacteristics": [
+      "Amarelo-sol como território inconfundível da marca",
+      "Tipografia bold e expressiva — Dela Gothic One + Nunito",
+      "Cards arredondados (20px), botões pilula (100px) — sem arestas",
+      "Sombras coloridas suaves combinadas com a categoria",
+      "Personalidade de bairro: próxima, confiável, memorável"
+    ],
+    "rules": [
+      { "name": "The Amarelo Como Território Rule", "body": "O amarelo-sol aparece em momentos-chave fora do hero (logo footer, stats, badges). Sua raridade fora do hero é deliberada.", "section": "colors" },
+      { "name": "The Categoria Fica em Casa Rule", "body": "Cores de categoria têm exatamente dois usos: band 5px no topo e ghost link dentro do card.", "section": "colors" },
+      { "name": "The Single-Weight Display Rule", "body": "Dela Gothic One apenas em escala de display (h1, grandes números). Abaixo de 1.8rem perde identidade.", "section": "typography" },
+      { "name": "The Glow Matches the Category Rule", "body": "Sombras de hover em cards são sempre na cor da categoria do card, 16% de opacidade.", "section": "elevation" },
+      { "name": "The One Structural Shadow Rule", "body": "Sombra de offset duro reservada exclusivamente para o frame do hero.", "section": "elevation" }
+    ],
+    "dos": [
+      "Use amarelo-sol (#FFD600) no hero — é a identidade mais forte da Mimoll",
+      "Arredonde tudo que é interativo — pilula (100px) para botões, 20px para cards",
+      "Combine a cor do glow de hover com a categoria do card",
+      "Use Nunito em weight 800+ para CTAs e títulos de card",
+      "Mantenha cores de categoria dentro das suas seções"
+    ],
+    "donts": [
+      "Não use dark mode, estética tech/startup, neon, ou gradientes de app",
+      "Não use glassmorphism ou blur decorativo",
+      "Não crie layouts de e-commerce (grid de produtos, carrinho, checkout)",
+      "Não use Dela Gothic One abaixo de 1.8rem",
+      "Não use gradiente de texto (background-clip: text)",
+      "Não use stripe de borda colorida (border-left/right > 1px) em cards",
+      "Não multiplique os eyebrows uppercase em cada seção"
+    ]
+  }
+}
